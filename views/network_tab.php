@@ -1,16 +1,6 @@
 <div id="network-tab"></div>
 
-<div id="lister" style="font-size: large; float: right;">
-    <a href="/show/listing/network/network" title="List">
-        <i class="btn btn-default tab-btn fa fa-list-alt"></i>
-    </a>
-</div>
-<div id="report_btn" style="font-size: large; float: right;">
-    <a href="/show/report/network/network_report" title="Report">
-        <i class="btn btn-default tab-btn fa fa-bar-chart-o"></i>
-    </a>
-</div>
-<h2><i class="fa fa-indent fa-rotate-270"></i> <span data-i18n="network.network"></span></h2>
+<h2><span data-i18n="network.network"></span></h2>
 
 <div id="network-msg" data-i18n="listing.loading" class="col-lg-12 text-center"></div>
 
