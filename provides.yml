@@ -1,4 +1,3 @@
-icon: fa-indent fa-rotate-270
 client_tabs:
     network-tab:
         view: network_tab
