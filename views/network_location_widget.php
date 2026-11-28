@@ -1,6 +1,6 @@
 <div class="col-md-4">
     <div class="panel panel-default">
-        <div class="panel-heading">
+        <div class="panel-heading" data-container="body" data-i18n="[title]network.tooltips.network_location">
             <h3 class="panel-title"><i class="fa fa-globe"></i>
                 <span data-i18n="network.widget.network_location"></span>
                 <list-link data-url="/show/listing/network/network"></list-link>
