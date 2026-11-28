@@ -13,5 +13,9 @@
     "widget": {
         "network_location": "Emplacements réseau",
         "network_vlan": "Vlans réseau"
+    },
+    "tooltips": {
+        "network_location": "Emplacements réseau utilisés par les clients.",
+        "network_vlan": "Noms de VLAN sur les interfaces clients."
     }
 }

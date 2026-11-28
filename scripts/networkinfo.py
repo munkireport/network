@@ -18,10 +18,8 @@ def get_network_info():
     output = bashCommand(['/usr/sbin/system_profiler', 'SPNetworkDataType', '-xml'])
 
     try:
-        try:
-            plist = plistlib.readPlistFromString(output)
-        except AttributeError as e:
-            plist = plistlib.loads(output)
+        # tested with python 3.12.1
+        plist = plistlib.loads(output)
         # system_profiler xml is an array
         sp_dict = plist[0]
         items = sp_dict['_items']
@@ -175,10 +173,8 @@ def get_network_locations():
     output = bashCommand(['/usr/sbin/system_profiler', 'SPNetworkLocationDataType', '-xml'])
 
     try:
-        try:
-            plist = plistlib.readPlistFromString(output)
-        except AttributeError as e:
-            plist = plistlib.loads(output)
+        # tested with python 3.12.1
+        plist = plistlib.loads(output)
         # system_profiler xml is an array
         sp_dict = plist[0]
         return sp_dict['_items']
@@ -189,7 +185,7 @@ def get_additional_info(interface):
     network = {}
     mtudata = bashCommand(['/usr/sbin/networksetup', '-getMTU', interface]).decode("utf-8", errors="ignore")
     if "Current Setting" in mtudata and "Error: The parameters were not valid" not in mtudata:
-        network["activemtu"] = re.sub('[^0-9]','', re.sub(r"[\(\[].*?[\)\]]", "", mtudata))
+        network["activemtu"] = re.sub('[^0-9]','', re.sub(r"[(\[].*?[)\]]", "", mtudata))
     else:
         return network
 
@@ -320,10 +316,8 @@ def get_airport_info():
     output =  bashCommand(['/usr/sbin/system_profiler', 'SPAirPortDataType', '-xml', '-timeout', '8.4'])
 
     try:
-        try:
-            plist = plistlib.readPlistFromString(output)
-        except AttributeError as e:
-            plist = plistlib.loads(output)
+        # tested with python 3.12.1
+        plist = plistlib.loads(output)
 
         # system_profiler xml is an array
         sp_dict = plist[0]
@@ -453,13 +447,11 @@ def main():
     result = get_network_info()
 
     # Write network results to cache
+    # tested with python 3.12.1
     cachedir = '%s/cache' % os.path.dirname(os.path.realpath(__file__))
     output_plist = os.path.join(cachedir, 'networkinfo.plist')
-    try:
-        plistlib.writePlist(result, output_plist)
-    except:
-        with open(output_plist, 'wb') as fp:
-            plistlib.dump(result, fp, fmt=plistlib.FMT_XML)
+    with open(output_plist, 'wb') as fp:
+        plistlib.dump(result, fp, fmt=plistlib.FMT_XML)
 #    print plistlib.writePlistToString(result)
 
 if __name__ == "__main__":
