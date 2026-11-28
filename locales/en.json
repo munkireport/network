@@ -67,8 +67,15 @@
     "workgroup": "Workgroup",
     "tab": "Network Interfaces",
     "report": "Network Report",
+    "disconnected": "Disconnected",
+    "connected": "Connected",
+    "active": "Active",
     "widget": {
         "network_location": "Network Locations",
         "network_vlan": "Network VLANs"
+    },
+    "tooltips": {
+        "network_location": "Which Network Locations clients are using.",
+        "network_vlan": "VLAN names reported on client interfaces."
     }
 }

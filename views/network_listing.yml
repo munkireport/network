@@ -1,4 +1,5 @@
-i18n_title: network.report
+i18n_title: network.network
+js_link: module/network/js/network
 table:
   - column: machine.computer_name
     i18n_header: listing.computername
@@ -8,7 +9,7 @@ table:
     i18n_header: serial
   - {i18n_header: username, column: reportdata.long_username}
   - {i18n_header: network.service, column: network.service}
-  - {i18n_header: network.status, column: network.status, formatter: binaryEnabledDisabled}
+  - {i18n_header: network.status, column: network.status, formatter: networkIndicator}
   - {i18n_header: network.ethernet, column: network.ethernet}
   - {i18n_header: network.ip_address, column: network.ipv4ip}
   - {i18n_header: network.dns, column: network.ipv4dns}

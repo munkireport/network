@@ -1,0 +1,67 @@
+<?php
+
+/** @var \Illuminate\Database\Eloquent\Factory $factory */
+$factory->define(Network_model::class, function (Faker\Generator $faker) {
+    $profiles = [
+        ['Wi-Fi', 'en0', 1, 'DHCP', 4],
+        ['Ethernet', 'en0', 1, 'DHCP', 0],
+        ['Thunderbolt Bridge', 'bridge0', 0, 'DHCP', 2],
+        ['iPhone USB', 'en12', 0, 'DHCP', 5],
+    ];
+    list($service, $bsd, $status, $conf, $order) = $faker->randomElement($profiles);
+    $ip = $status ? '192.168.0.' . $faker->numberBetween(2, 250) : null;
+
+    return [
+        'service' => $service,
+        'order' => $order,
+        'status' => $status,
+        'ethernet' => sprintf('02:%02x:%02x:%02x:%02x:%02x', $faker->numberBetween(0,255), $faker->numberBetween(0,255), $faker->numberBetween(0,255), $faker->numberBetween(0,255), $faker->numberBetween(0,255)),
+        'clientid' => '',
+        'ipv4conf' => $conf,
+        'ipv4ip' => $ip,
+        'ipv4mask' => $ip ? '255.255.255.0' : null,
+        'ipv4router' => $ip ? '192.168.0.1' : null,
+        'ipv6conf' => 'Automatic',
+        'ipv6ip' => null,
+        'ipv6prefixlen' => null,
+        'ipv6router' => null,
+        'ipv4dns' => $ip ? '192.168.0.1,1.1.1.1' : null,
+        'externalip' => null,
+        'vlans' => '',
+        'activemtu' => 1500,
+        'validmturange' => null,
+        'currentmedia' => $service === 'Wi-Fi' ? 'Autoselect' : '',
+        'activemedia' => '',
+        'searchdomain' => '',
+        'ipv4switchmacaddress' => null,
+        'ipv4destaddresses' => null,
+        'vpnservername' => null,
+        'vpnserveraddress' => null,
+        'overrideprimary' => null,
+        'ipv6clientid' => null,
+        'ipv6destaddresses' => null,
+        'ipv6switchmacaddress' => null,
+        'ipv6vpnservername' => null,
+        'ipv6coverrideprimary' => null,
+        'ipv6vpnserveraddress' => null,
+        'dhcp_domain_name' => '',
+        'dhcp_domain_name_servers' => $ip ? '192.168.0.1' : '',
+        'dhcp_lease_duration' => '',
+        'dhcp_routers' => $ip ? '192.168.0.1' : '',
+        'dhcp_server_identifier' => '',
+        'dhcp_subnet_mask' => $ip ? '255.255.255.0' : '',
+        'bsd_interface' => $bsd,
+        'location' => 'Automatic',
+        'netbiosname' => '',
+        'workgroup' => '',
+        'airdrop_channel' => '',
+        'airdrop_supported' => '1',
+        'wow_supported' => '0',
+        'supported_channels' => null,
+        'supported_phymodes' => null,
+        'wireless_card_type' => $service === 'Wi-Fi' ? 'AirPort' : '',
+        'country_code' => 'GB',
+        'firmware_version' => '',
+        'wireless_locale' => '',
+    ];
+});

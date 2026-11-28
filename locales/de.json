@@ -13,5 +13,9 @@
     "widget": {
         "network_location": "Netzwerkumgebungen",
         "network_vlan": "Netzwerk-VLANs"
+    },
+    "tooltips": {
+        "network_location": "Welche Netzwerkumgebungen Clients verwenden.",
+        "network_vlan": "VLAN-Namen auf Client-Schnittstellen."
     }
 }
