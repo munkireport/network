@@ -9,7 +9,6 @@ import platform
 
 from Foundation import CFPreferencesCopyAppValue
 
-sys.path.insert(0, '/usr/local/munkireport')
 from munkilib.purl import Purl
 from Foundation import NSHTTPURLResponse
 

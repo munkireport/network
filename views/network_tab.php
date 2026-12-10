@@ -1,6 +1,6 @@
 <div id="network-tab"></div>
 
-<h2><span data-i18n="network.network"></span></h2>
+<h2 data-i18n="network.network"></h2>
 
 <div id="network-msg" data-i18n="listing.loading" class="col-lg-12 text-center"></div>
 

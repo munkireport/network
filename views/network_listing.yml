@@ -1,4 +1,4 @@
-i18n_title: network.network
+i18n_title: network.report
 js_link: module/network/js/network
 table:
   - column: machine.computer_name
