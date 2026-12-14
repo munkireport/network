@@ -7,6 +7,8 @@ import plistlib
 import re
 import platform
 
+sys.path.insert(0, '/usr/local/munkireport')
+
 from Foundation import CFPreferencesCopyAppValue
 
 from munkilib.purl import Purl
