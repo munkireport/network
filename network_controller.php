@@ -46,18 +46,11 @@ class Network_controller extends Module_controller
 
         $router_arr = array();
 
-        // See if we're being parsed a request object
-        if (array_key_exists('req', $_GET)) {
-            $router_arr = (array) json_decode($_GET['req']);
-        }
-
-        if (! $router_arr) { // Empty array, fall back on default ip ranges
-          try {
-              $router_arr = Yaml::parseFile(conf('network')['router_config_path']);
-          } catch (\Exception $e) {
-             // Do something
-             $router_arr = [];
-          }
+        try {
+            $router_arr = Yaml::parseFile(conf('network')['router_config_path']);
+        } catch (\Exception $e) {
+            // Do something
+            $router_arr = [];
         }
 
         $out = array();
