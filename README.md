@@ -108,6 +108,7 @@ Table Schema
 * dhcp_server_identifier (string) DHCP server IP address
 * dhcp_subnet_mask (string) Retrieved subnet mask
 * bsd_interface (string) BSD network interface
+* order (integer) Network service order
 * netbiosname (string) NetBIOS name
 * workgroup (string) Workgroup
 * location (string) Current network location
